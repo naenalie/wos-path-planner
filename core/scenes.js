@@ -34,7 +34,7 @@ export const scenes = {
     labels: [
       { x: 3, y: 1.2, t: 'Farmasi' }, { x: 9, y: 1.2, t: 'Lab' }, { x: 15, y: 1.2, t: 'Radiologi' },
       { x: 23, y: 1.2, t: 'IGD' }, { x: 4, y: 14.6, t: 'Rawat 1' }, { x: 11, y: 14.6, t: 'Rawat 2' },
-      { x: 18, y: 14.6, t: 'Rawat 3' }, { x: 26, y: 14.6, t: 'Rawat 4' }, { x: 14, y: 8, t: 'Lorong' },
+      { x: 18, y: 14.6, t: 'Rawat 3' }, { x: 26, y: 14.6, t: 'Rawat 4' }, { x: 10, y: 7.8, t: 'Lorong' },
     ],
   },
 };

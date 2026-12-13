@@ -21,7 +21,8 @@ button {
   font: inherit; font-size: 15px; color: var(--ink); background: transparent;
   border: 1.5px solid var(--ink); border-radius: 3px; padding: 7px 14px; cursor: pointer;
 }
-button:hover:not(:disabled) { background: #efece3; }
+button:hover:not(:disabled):not([aria-pressed="true"]):not(.primary) { background: #efece3; }
+[hidden] { display: none !important; }
 button[aria-pressed="true"], button.primary { background: var(--ink); color: var(--paper); }
 button:disabled { opacity: 0.4; cursor: default; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--wos); outline-offset: 2px; }
@@ -31,7 +32,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 
 .views { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 figure { margin: 0; }
-canvas { display: block; width: 100%; aspect-ratio: 1 / 1; border: 1px solid var(--ink); background: #fff; touch-action: none; }
+canvas { display: block; width: 100%; aspect-ratio: 5 / 4.6; border: 1px solid var(--ink); background: #fff; touch-action: none; }
 figcaption { font-size: 14px; color: var(--soft); margin-top: 6px; }
 
 .controls, .results { margin-top: 18px; }

@@ -69,12 +69,13 @@ function loadScene(id, keepSpec = false) {
   document.querySelectorAll('[data-scene]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scene === id)));
   $('sceneNote').textContent = NOTES[id];
   const arm = state.spec.kind === 'arm';
+  for (const cv of [work, cs]) cv.style.aspectRatio = arm ? '5 / 4.6' : '30 / 16';
   $('sliceRow').hidden = state.prob.dim !== 3;
   $('editRow').hidden = id === 'lengan-3';
   $('editHint').textContent = arm ? 'Seret bola merah untuk memindahkannya.' : '';
   $('workCap').textContent = arm ? 'Ruang kerja: lengan, rintangan, dan jejak ujung lengan' : 'Denah rumah sakit: jalur tiap metode dan satu contoh walk';
   $('cspaceCap').textContent = id === 'lengan-2' ? 'Ruang konfigurasi (sudut sendi 1 dan 2) dengan bola bebas dan satu contoh walk'
-    : id === 'lengan-3' ? 'Irisan ruang konfigurasi pada sudut sendi 3' : 'Jarak ke tujuan menurut peta kasar (makin gelap makin jauh)';
+    : id === 'lengan-3' ? 'Irisan ruang konfigurasi pada sudut sendi 3' : 'Jarak ke tujuan menurut peta kasar (makin oranye makin jauh), garis putus-putus: rute kasar';
   if (state.prob.dim === 3) { state.slice = state.prob.start[2]; $('slice').value = state.slice; $('sliceOut').textContent = state.slice.toFixed(2); }
   initWorkers();
   renderTable(); draw();
@@ -288,7 +289,10 @@ function guideImage() {
   for (let j = 0; j < res; j++) for (let i = 0; i < res; i++) {
     const idx = (res - 1 - j) * res + i, k = 4 * (j * res + i);
     if (G.blocked[idx]) { img.data[k] = 31; img.data[k + 1] = 29; img.data[k + 2] = 26; }
-    else { const band = Math.floor((G.dist[idx] / max) * 8) / 8; const v = 250 - band * 150; img.data[k] = v; img.data[k + 1] = v - band * 10; img.data[k + 2] = v - band * 30; }
+    else { // 8 bands from white to the WoS orange
+      const a = (Math.floor((G.dist[idx] / max) * 8) / 8) * 0.7;
+      img.data[k] = 255 - a * (255 - 217); img.data[k + 1] = 255 - a * (255 - 72); img.data[k + 2] = 255 - a * (255 - 15);
+    }
     img.data[k + 3] = 255;
   }
   g.putImageData(img, 0, 0);
