@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk on Spheres: perencana jalur robot di browser</title>
+<meta name="description" content="Perencana jalur robot dengan Walk on Spheres (Cabral Muchacho &amp; Pokorny, 2024), dihitung langsung di browser dan dibandingkan dengan A* dan RRT.">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Walk on Spheres untuk jalur robot</h1>
+  <p class="lead">Lengan robot dan robot pengantar obat mencari jalan dengan jalan acak di dalam bola-bola bebas, tanpa peta grid. Semua dihitung di browser kamu, lalu dibandingkan dengan A* dan RRT.</p>
+</header>
+
+<main>
+  <nav class="tabs" aria-label="Pilih adegan">
+    <button type="button" data-scene="lengan-2" aria-pressed="true">Lengan 2 sendi</button>
+    <button type="button" data-scene="lengan-3" aria-pressed="false">Lengan 3 sendi ke rak obat</button>
+    <button type="button" data-scene="rumah-sakit" aria-pressed="false">Robot pengantar obat</button>
+  </nav>
+  <p class="scene-note" id="sceneNote"></p>
+
+  <section class="views">
+    <figure>
+      <canvas id="work" aria-label="Ruang kerja robot"></canvas>
+      <figcaption id="workCap">Ruang kerja</figcaption>
+    </figure>
+    <figure>
+      <canvas id="cspace" aria-label="Ruang konfigurasi"></canvas>
+      <figcaption id="cspaceCap">Ruang konfigurasi</figcaption>
+    </figure>
+  </section>
+
+  <section class="controls" aria-label="Pengaturan">
+    <div class="row">
+      <button type="button" id="run" class="primary">Jalankan</button>
+      <button type="button" id="stop" disabled>Berhenti</button>
+      <button type="button" id="reset">Atur ulang adegan</button>
+    </div>
+    <div class="row">
+      <label>Walk per langkah <output id="walksOut">300</output>
+        <input type="range" id="walks" min="50" max="1500" step="50" value="300"></label>
+      <label>Peredaman c <output id="cOut">0</output>
+        <input type="range" id="c" min="0" max="20" step="1" value="0"></label>
+      <label class="check"><input type="checkbox" id="guide" checked> Pakai pemandu kasar</label>
+      <label class="check"><input type="checkbox" id="compare" checked> Bandingkan dengan A* dan RRT</label>
+    </div>
+    <div class="row" id="editRow">
+      <span class="hint" id="editHint"></span>
+      <button type="button" data-edit="goal" aria-pressed="true">Klik: atur tujuan</button>
+      <button type="button" data-edit="start" aria-pressed="false">Klik: atur awal</button>
+    </div>
+    <div class="row" id="sliceRow" hidden>
+      <label>Irisan sendi 3 <output id="sliceOut">0.00</output>
+        <input type="range" id="slice" min="-2.9" max="2.9" step="0.01" value="0"></label>
+      <label class="check"><input type="checkbox" id="follow" checked> Ikuti robot</label>
+    </div>
+    <p class="status" id="status" aria-live="polite">Siap. Tekan Jalankan.</p>
+  </section>
+
+  <section class="results" aria-label="Hasil">
+    <div class="row">
+      <label>Putar ulang gerak
+        <select id="playWho"><option value="wos">WoS</option><option value="astar">A*</option><option value="rrt">RRT</option></select></label>
+      <input type="range" id="play" min="0" max="1000" value="1000" aria-label="Posisi di sepanjang jalur">
+      <button type="button" id="playBtn">Putar</button>
+    </div>
+    <table id="table">
+      <thead><tr><th>Metode</th><th>Status</th><th>Panjang</th><th>Belokan total</th><th>Belokan tertajam</th><th>Jarak aman terkecil</th><th>Waktu</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="small">Panjang diukur di ruang konfigurasi (radian untuk lengan, meter untuk denah). Belokan dalam radian. Jarak aman adalah jarak terdekat antara robot dan rintangan di sepanjang jalur.</p>
+  </section>
+
+  <section class="text">
+    <h2>Cara kerjanya</h2>
+    <p>Bayangkan tujuan sebagai sumber panas dan rintangan sebagai dinding yang selalu dingin. Suhu yang terbentuk, <i>u</i>, hanya punya satu puncak, yaitu di tujuan. Jadi robot cukup terus berjalan ke arah yang makin hangat. Di makalahnya, suhu ini adalah solusi persamaan Poisson tersaring: &Delta;u &minus; c&middot;u = &minus;&delta;(tujuan).</p>
+    <p>Suhu itu tidak dihitung di grid. Dari posisi robot, titik acak melompat ke tepi bola bebas terbesar di sekitarnya, lalu melompat lagi, sampai menyentuh rintangan. Setiap kali tujuan berada di dalam bola, titik itu mencatat sumbangan panasnya. Rata-rata ratusan lompatan seperti itu memberi arah naik suhu. Lingkaran tipis di gambar adalah salah satu lompatan tersebut.</p>
+    <p>Jarak bebas lengan robot dihitung dari jarak tiap link ke rintangan, dibagi batas Lipschitz. Di sini batasnya dihitung per link, bukan satu angka untuk seluruh lengan seperti di makalah, sehingga bolanya bisa lebih besar dan tetap aman. Ratusan walk dibagi ke beberapa Web Worker sekaligus.</p>
+    <h2>Yang kami temukan</h2>
+    <p>Metode murni dari makalah macet begitu jalannya sempit. Dari 20.000 walk yang dimulai di posisi awal, tidak satu pun pernah mencapai tujuan, di ketiga adegan. Arahnya jadi nol dan robot berhenti. Matikan &ldquo;Pakai pemandu kasar&rdquo; untuk melihatnya sendiri.</p>
+    <p>Jalan keluarnya: peta kasar (Dijkstra di grid kecil) hanya menunjuk sasaran sementara beberapa langkah di depan, dan Walk on Spheres tetap menghitung arah halusnya ke sasaran itu. Arah acak juga disebar merata dan diredam sedikit, sehingga belokan tajam berkurang. Hasilnya, jalurnya selalu menjaga jarak dari rintangan, jauh lebih lebar daripada A* dan RRT, tetapi lebih panjang dan lebih lambat.</p>
+    <h2>Hasil uji</h2>
+    <p class="small" id="benchNote">Memuat hasil uji&hellip;</p>
+    <div id="bench"></div>
+    <h2>Sumber</h2>
+    <p>Ide dari J. A. Cabral Muchacho dan F. T. Pokorny, <a href="https://arxiv.org/abs/2406.01713">Walk on Spheres for PDE-based Path Planning</a> (KTH, 2024). Makalah itu tidak merilis kode. Kode di sini ditulis ulang dari nol dan terbuka di <a href="https://github.com/naenalie/wos-path-planner">GitHub</a> dengan lisensi MIT. Ini alat belajar dan riset, bukan pengendali robot sungguhan.</p>
+  </section>
+</main>
+
+<a class="watermark" href="https://github.com/naenalie" aria-label="naenalie di GitHub">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+  <g stroke="#2b2b33" stroke-width="2.5" stroke-linejoin="round">
+    <circle class="k-ear" cx="13" cy="22" r="11" fill="#a9adb8"/>
+    <circle class="k-ear" cx="51" cy="22" r="11" fill="#a9adb8"/>
+    <circle class="k-ear-in" cx="14" cy="23" r="5.5" fill="#f4b3bf" stroke="none"/>
+    <circle class="k-ear-in" cx="50" cy="23" r="5.5" fill="#f4b3bf" stroke="none"/>
+    <ellipse class="k-head" cx="32" cy="36" rx="20" ry="18" fill="#c4c7d0"/>
+  </g>
+  <ellipse class="k-nose" cx="32" cy="38" rx="6" ry="7.5" fill="#2b2b33"/>
+  <ellipse cx="30" cy="35" rx="1.6" ry="2.2" fill="#ffffff" opacity=".7"/>
+  <circle class="k-eye" cx="22.5" cy="33" r="2.4" fill="#2b2b33"/>
+  <circle class="k-eye" cx="41.5" cy="33" r="2.4" fill="#2b2b33"/>
+  <ellipse class="k-cheek" cx="19" cy="41" rx="3.4" ry="2.2" fill="#f28a9e" opacity=".75"/>
+  <ellipse class="k-cheek" cx="45" cy="41" rx="3.4" ry="2.2" fill="#f28a9e" opacity=".75"/>
+  <path d="M29 47.5q3 2.4 6 0" fill="none" stroke="#2b2b33" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<span>naenalie</span>
+</a>
+<script type="module" src="web/app.js"></script>
+</body>
+</html>

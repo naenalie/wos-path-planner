@@ -1,0 +1,1286 @@
+{
+ "date": "2026-12-13T08:57:20.231Z",
+ "node": "v22.23.5",
+ "quick": false,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "scenes": {
+  "lengan-2": {
+   "title": "Lengan 2 sendi",
+   "guideMs": 22.285584999999998,
+   "methods": {
+    "wos": {
+     "label": "WoS + guide (ours)",
+     "runs": 5,
+     "success": 5,
+     "length": 6.32577872912197,
+     "turnTotal": 14.1204068118631,
+     "turnMax": 0.6159693885815218,
+     "clearance": 0.13127427837977798,
+     "ms": 1530.1434061999998,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 1518.91175,
+       "length": 6.376357427652541,
+       "turnTotal": 12.239186152527285,
+       "turnMax": 0.49786246446124544,
+       "clearance": 0.13127418497133156,
+       "free": true,
+       "walks": 16800,
+       "iters": 84
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 1475.2519420000003,
+       "length": 6.6001207304953855,
+       "turnTotal": 14.803125376263665,
+       "turnMax": 0.6213491339574464,
+       "clearance": 0.131268183633082,
+       "free": true,
+       "walks": 17200,
+       "iters": 86
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 1524.8143689999997,
+       "length": 6.34551737317333,
+       "turnTotal": 14.635008771532593,
+       "turnMax": 0.6899053098731972,
+       "clearance": 0.13127823397384145,
+       "free": true,
+       "walks": 17000,
+       "iters": 85
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 1553.6606149999998,
+       "length": 6.142906476026404,
+       "turnTotal": 14.137787179366539,
+       "turnMax": 0.6308471831938982,
+       "clearance": 0.13127298977818777,
+       "free": true,
+       "walks": 16400,
+       "iters": 82
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 1578.0783549999996,
+       "length": 6.163991638262186,
+       "turnTotal": 14.786926579625415,
+       "turnMax": 0.6398828514218214,
+       "clearance": 0.13127779954244714,
+       "free": true,
+       "walks": 16800,
+       "iters": 84
+      }
+     ]
+    },
+    "wos-raw": {
+     "label": "WoS + guide, no stratified dirs / smoothing",
+     "runs": 5,
+     "success": 5,
+     "length": 7.202119426086921,
+     "turnTotal": 61.932347806657276,
+     "turnMax": 2.6611774636472014,
+     "clearance": 0.13127313499791127,
+     "ms": 1945.0786675999996,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 2092.7970559999994,
+       "length": 7.766426580226403,
+       "turnTotal": 77.67058185541975,
+       "turnMax": 2.892105266067968,
+       "clearance": 0.13127000573580835,
+       "free": true,
+       "walks": 21600,
+       "iters": 108
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 1690.8255819999995,
+       "length": 6.715589168770022,
+       "turnTotal": 49.49207509038913,
+       "turnMax": 2.2830151036585917,
+       "clearance": 0.13128462466707777,
+       "free": true,
+       "walks": 18600,
+       "iters": 93
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 2083.342580999999,
+       "length": 7.315504869226965,
+       "turnTotal": 65.57297634190726,
+       "turnMax": 2.716035033797793,
+       "clearance": 0.13126780771556648,
+       "free": true,
+       "walks": 20800,
+       "iters": 104
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 1796.9651269999995,
+       "length": 6.864083062814311,
+       "turnTotal": 54.43778807288826,
+       "turnMax": 2.4232272229504392,
+       "clearance": 0.13127421439308454,
+       "free": true,
+       "walks": 19200,
+       "iters": 96
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 2061.4629920000007,
+       "length": 7.34899344939691,
+       "turnTotal": 62.488317672681966,
+       "turnMax": 2.991504691761215,
+       "clearance": 0.13126902247801922,
+       "free": true,
+       "walks": 21200,
+       "iters": 106
+      }
+     ]
+    },
+    "wos-global": {
+     "label": "WoS + guide, global Lipschitz bound (paper)",
+     "runs": 5,
+     "success": 5,
+     "length": 6.231749871730461,
+     "turnTotal": 14.995996097939596,
+     "turnMax": 0.6540401405441386,
+     "clearance": 0.13128435350883003,
+     "ms": 1502.8416335999996,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 1468.7695630000017,
+       "length": 6.461364442156484,
+       "turnTotal": 14.774168132820595,
+       "turnMax": 0.5953973687225602,
+       "clearance": 0.1312772179471621,
+       "free": true,
+       "walks": 17000,
+       "iters": 85
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 1582.8222239999996,
+       "length": 6.2638278635916445,
+       "turnTotal": 16.355616970561695,
+       "turnMax": 0.8308080915595729,
+       "clearance": 0.13127120119472882,
+       "free": true,
+       "walks": 16800,
+       "iters": 84
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 1470.3276049999986,
+       "length": 6.103799886925871,
+       "turnTotal": 13.060145911244707,
+       "turnMax": 0.6304476208854798,
+       "clearance": 0.1312984540728602,
+       "free": true,
+       "walks": 16400,
+       "iters": 82
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 1520.9001409999983,
+       "length": 6.1754049125131685,
+       "turnTotal": 15.030426602078022,
+       "turnMax": 0.6234514643443083,
+       "clearance": 0.13128270640551257,
+       "free": true,
+       "walks": 16800,
+       "iters": 84
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 1471.3886349999993,
+       "length": 6.154352253465134,
+       "turnTotal": 15.759622872992969,
+       "turnMax": 0.590096157208772,
+       "clearance": 0.1312921879238865,
+       "free": true,
+       "walks": 16600,
+       "iters": 83
+      }
+     ]
+    },
+    "wos-plain": {
+     "label": "WoS, no guide (paper method)",
+     "runs": 5,
+     "success": 0,
+     "length": null,
+     "turnTotal": null,
+     "turnMax": null,
+     "clearance": null,
+     "ms": 61.962472399999385,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 57.858790999998746,
+       "walks": 1400,
+       "iters": 0
+      },
+      {
+       "seed": 2,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 62.5714799999987,
+       "walks": 1400,
+       "iters": 0
+      },
+      {
+       "seed": 3,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 64.80786900000021,
+       "walks": 1400,
+       "iters": 0
+      },
+      {
+       "seed": 4,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 62.21366599999965,
+       "walks": 1400,
+       "iters": 0
+      },
+      {
+       "seed": 5,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 62.36055599999963,
+       "walks": 1400,
+       "iters": 0
+      }
+     ]
+    },
+    "astar": {
+     "label": "Grid A*",
+     "runs": 1,
+     "success": 1,
+     "length": 4.32618408817757,
+     "turnTotal": 4.577963773299479,
+     "turnMax": 0.7692993675040591,
+     "clearance": 0.000731272469790413,
+     "ms": 25.952377999998134,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 25.952377999998134,
+       "length": 4.32618408817757,
+       "turnTotal": 4.577963773299479,
+       "turnMax": 0.7692993675040591,
+       "clearance": 0.000731272469790413,
+       "free": true
+      }
+     ]
+    },
+    "rrt": {
+     "label": "RRT-Connect",
+     "runs": 5,
+     "success": 5,
+     "length": 6.704904423445119,
+     "turnTotal": 25.146564917874,
+     "turnMax": 1.51270425047051,
+     "clearance": 0.008344508865621604,
+     "ms": 2.160910000000149,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 2.738634000001184,
+       "length": 8.789112678588166,
+       "turnTotal": 32.56702024891204,
+       "turnMax": 1.580811524186661,
+       "clearance": 0.018808047452617195,
+       "free": true
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 2.724421999999322,
+       "length": 5.973058096927747,
+       "turnTotal": 26.60194306352275,
+       "turnMax": 1.3918047615194826,
+       "clearance": 0.00021865220838915983,
+       "free": true
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 1.6261559999984456,
+       "length": 5.166398076169551,
+       "turnTotal": 22.79644353992706,
+       "turnMax": 1.5126559127341408,
+       "clearance": 0.0034431357330409265,
+       "free": true
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 1.4469370000006165,
+       "length": 4.845498630901426,
+       "turnTotal": 13.19076461220828,
+       "turnMax": 1.4275868865533456,
+       "clearance": 0.002014832635630383,
+       "free": true
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 2.2684010000011767,
+       "length": 8.750454634638707,
+       "turnTotal": 30.576653124799872,
+       "turnMax": 1.6506621673589184,
+       "clearance": 0.017237876298430356,
+       "free": true
+      }
+     ]
+    },
+    "rrt-sc": {
+     "label": "RRT-Connect + shortcut",
+     "runs": 5,
+     "success": 5,
+     "length": 5.399263849194668,
+     "turnTotal": 2.8062513847966093,
+     "turnMax": 1.2059898517058787,
+     "clearance": 0.042051504683141464,
+     "ms": 3.3754730000007838,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 3.8318749999998545,
+       "length": 6.549196892533095,
+       "turnTotal": 3.218018469696191,
+       "turnMax": 1.2551939248178345,
+       "clearance": 0.022845264377140274,
+       "free": true
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 3.4056600000003527,
+       "length": 4.973857506972333,
+       "turnTotal": 2.681929163084477,
+       "turnMax": 1.31656581647845,
+       "clearance": 0.05018657628864585,
+       "free": true
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 3.1602010000024165,
+       "length": 4.515000829133857,
+       "turnTotal": 2.6167396612215645,
+       "turnMax": 1.101295481629595,
+       "clearance": 0.0045681253705463845,
+       "free": true
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 2.5704550000009476,
+       "length": 4.389244698269662,
+       "turnTotal": 2.4452902338864027,
+       "turnMax": 0.9004114880181302,
+       "clearance": 0.0013884112798629791,
+       "free": true
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 3.9091740000003483,
+       "length": 6.569019319064389,
+       "turnTotal": 3.0692793960944122,
+       "turnMax": 1.4564825475853846,
+       "clearance": 0.13126914609951182,
+       "free": true
+      }
+     ]
+    }
+   },
+   "plainHitRate": {
+    "walks": 20000,
+    "hits": 0
+   }
+  },
+  "lengan-3": {
+   "title": "Lengan 3 sendi ke rak obat",
+   "guideMs": 118.04628150000099,
+   "methods": {
+    "wos": {
+     "label": "WoS + guide (ours)",
+     "runs": 5,
+     "success": 5,
+     "length": 6.958432697811206,
+     "turnTotal": 31.177748992860565,
+     "turnMax": 0.6797202901067727,
+     "clearance": 0.08846237082194552,
+     "ms": 8818.570765599998,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 9140.790244999997,
+       "length": 7.306533622316428,
+       "turnTotal": 33.35055523752687,
+       "turnMax": 0.7211971741177267,
+       "clearance": 0.08566484794921117,
+       "free": true,
+       "walks": 33300,
+       "iters": 111
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 9356.223276999997,
+       "length": 7.117245522899616,
+       "turnTotal": 30.38890506931643,
+       "turnMax": 0.6266714428485546,
+       "clearance": 0.08164367767675462,
+       "free": true,
+       "walks": 34800,
+       "iters": 110
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 8502.288918999999,
+       "length": 6.809326467024118,
+       "turnTotal": 32.19279414668882,
+       "turnMax": 0.7260608835204369,
+       "clearance": 0.11529587182518541,
+       "free": true,
+       "walks": 32400,
+       "iters": 108
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 8943.500847000003,
+       "length": 6.871947353468011,
+       "turnTotal": 30.80975750562697,
+       "turnMax": 0.6249241894917602,
+       "clearance": 0.05887094276914558,
+       "free": true,
+       "walks": 33300,
+       "iters": 108
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 8150.0505399999965,
+       "length": 6.68711052334786,
+       "turnTotal": 29.14673300514373,
+       "turnMax": 0.6997477605553859,
+       "clearance": 0.10083651388943088,
+       "free": true,
+       "walks": 31200,
+       "iters": 104
+      }
+     ]
+    },
+    "wos-raw": {
+     "label": "WoS + guide, no stratified dirs / smoothing",
+     "runs": 5,
+     "success": 5,
+     "length": 9.238260295677959,
+     "turnTotal": 130.2738208833407,
+     "turnMax": 2.8034823049380657,
+     "clearance": 0.08327599752849443,
+     "ms": 12481.911535199997,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 15338.539674999993,
+       "length": 9.662172675604106,
+       "turnTotal": 145.65974885798946,
+       "turnMax": 2.70554191236337,
+       "clearance": 0.08182194981644383,
+       "free": true,
+       "walks": 54300,
+       "iters": 154
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 12132.310467999996,
+       "length": 9.546491575246518,
+       "turnTotal": 133.56075314881275,
+       "turnMax": 2.8227343741413393,
+       "clearance": 0.08700477207351487,
+       "free": true,
+       "walks": 45600,
+       "iters": 149
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 11453.325964999996,
+       "length": 9.284033668897191,
+       "turnTotal": 133.15475648829627,
+       "turnMax": 2.84490948414459,
+       "clearance": 0.07522522953863531,
+       "free": true,
+       "walks": 45000,
+       "iters": 145
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 12369.558768000003,
+       "length": 9.051164885342164,
+       "turnTotal": 127.02326932483457,
+       "turnMax": 3.0351464248020896,
+       "clearance": 0.07065267077105339,
+       "free": true,
+       "walks": 46500,
+       "iters": 149
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 11115.822799999994,
+       "length": 8.647438673299817,
+       "turnTotal": 111.97057659677048,
+       "turnMax": 2.6090793292389396,
+       "clearance": 0.10167536544282482,
+       "free": true,
+       "walks": 42600,
+       "iters": 135
+      }
+     ]
+    },
+    "wos-global": {
+     "label": "WoS + guide, global Lipschitz bound (paper)",
+     "runs": 5,
+     "success": 5,
+     "length": 7.710912677601979,
+     "turnTotal": 35.626756813275016,
+     "turnMax": 0.7837537356134099,
+     "clearance": 0.1408855777509812,
+     "ms": 9597.89002240001,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 7883.279423,
+       "length": 7.5111234164686005,
+       "turnTotal": 32.83100179545603,
+       "turnMax": 0.7059765331017719,
+       "clearance": 0.11129276405369723,
+       "free": true,
+       "walks": 34800,
+       "iters": 116
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 9091.044522000011,
+       "length": 7.341078654634415,
+       "turnTotal": 36.54980030663323,
+       "turnMax": 1.1270513612391733,
+       "clearance": 0.09965126680845557,
+       "free": true,
+       "walks": 38100,
+       "iters": 127
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 11455.184726000007,
+       "length": 8.27698380099449,
+       "turnTotal": 40.82400630723769,
+       "turnMax": 0.6922277367483659,
+       "clearance": 0.17099308982977673,
+       "free": true,
+       "walks": 39000,
+       "iters": 130
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 8819.687945000012,
+       "length": 7.3274112384360865,
+       "turnTotal": 30.562516593135665,
+       "turnMax": 0.6782371410110699,
+       "clearance": 0.14766878841427836,
+       "free": true,
+       "walks": 36300,
+       "iters": 115
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 10740.25349600002,
+       "length": 8.097966277476305,
+       "turnTotal": 37.36645906391249,
+       "turnMax": 0.715275905966669,
+       "clearance": 0.17482197964869814,
+       "free": true,
+       "walks": 37200,
+       "iters": 124
+      }
+     ]
+    },
+    "wos-plain": {
+     "label": "WoS, no guide (paper method)",
+     "runs": 5,
+     "success": 0,
+     "length": null,
+     "turnTotal": null,
+     "turnMax": null,
+     "clearance": null,
+     "ms": 344.4342303999991,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 409.1816570000083,
+       "walks": 2100,
+       "iters": 0
+      },
+      {
+       "seed": 2,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 315.68125500000315,
+       "walks": 2100,
+       "iters": 0
+      },
+      {
+       "seed": 3,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 331.71177199998056,
+       "walks": 2100,
+       "iters": 0
+      },
+      {
+       "seed": 4,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 324.36904499999946,
+       "walks": 2100,
+       "iters": 0
+      },
+      {
+       "seed": 5,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 341.2274230000039,
+       "walks": 2100,
+       "iters": 0
+      }
+     ]
+    },
+    "astar": {
+     "label": "Grid A*",
+     "runs": 1,
+     "success": 1,
+     "length": 4.907264278361663,
+     "turnTotal": 4.457617488046438,
+     "turnMax": 0.8515890619849933,
+     "clearance": 0.0007001001050231728,
+     "ms": 515.9316899999976,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 515.9316899999976,
+       "length": 4.907264278361663,
+       "turnTotal": 4.457617488046438,
+       "turnMax": 0.8515890619849933,
+       "clearance": 0.0007001001050231728,
+       "free": true
+      }
+     ]
+    },
+    "rrt": {
+     "label": "RRT-Connect",
+     "runs": 5,
+     "success": 5,
+     "length": 7.960030129126705,
+     "turnTotal": 37.27300219439227,
+     "turnMax": 1.80614252588299,
+     "clearance": 0.0033153330637953867,
+     "ms": 7.474181999999564,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 8.159155000001192,
+       "length": 8.008046907078873,
+       "turnTotal": 34.19113852870061,
+       "turnMax": 1.968331427705134,
+       "clearance": 0.0019891893792777157,
+       "free": true
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 8.070459999988088,
+       "length": 8.262628903098358,
+       "turnTotal": 42.54271243992869,
+       "turnMax": 2.3292747746612887,
+       "clearance": 0.0016437211971574786,
+       "free": true
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 9.187432000006083,
+       "length": 8.555016766466519,
+       "turnTotal": 37.7216881673215,
+       "turnMax": 1.7676676464068135,
+       "clearance": 0.008314497320029347,
+       "free": true
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 6.0768430000171065,
+       "length": 7.204528822276622,
+       "turnTotal": 36.11202394177294,
+       "turnMax": 1.4134522190588181,
+       "clearance": 0.0037047649919562248,
+       "free": true
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 5.87701999998535,
+       "length": 7.769929246713149,
+       "turnTotal": 35.79744789423759,
+       "turnMax": 1.5519865615828945,
+       "clearance": 0.0009244924305561661,
+       "free": true
+      }
+     ]
+    },
+    "rrt-sc": {
+     "label": "RRT-Connect + shortcut",
+     "runs": 5,
+     "success": 5,
+     "length": 5.566573811498617,
+     "turnTotal": 3.698120187222331,
+     "turnMax": 1.2043701500724713,
+     "clearance": 0.01617673505269343,
+     "ms": 16.842639799998143,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 17.168775999976788,
+       "length": 5.5287180572998835,
+       "turnTotal": 3.0026786124971787,
+       "turnMax": 1.748093193289441,
+       "clearance": 0.02510091981614241,
+       "free": true
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 17.35151500001666,
+       "length": 5.426009331424306,
+       "turnTotal": 6.376535034223263,
+       "turnMax": 0.9324243424665253,
+       "clearance": 0.0009272971247368048,
+       "free": true
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 18.91041400001268,
+       "length": 6.512915184180645,
+       "turnTotal": 3.0359961277489877,
+       "turnMax": 1.2097524567612479,
+       "clearance": 0.018543181933619084,
+       "free": true
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 14.037851999979466,
+       "length": 5.055699506333508,
+       "turnTotal": 2.913996418345706,
+       "turnMax": 0.7842483766683053,
+       "clearance": 0.032154272131152885,
+       "free": true
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 16.744642000005115,
+       "length": 5.309526978254743,
+       "turnTotal": 3.16139474329652,
+       "turnMax": 1.347332381176836,
+       "clearance": 0.004158004257815963,
+       "free": true
+      }
+     ]
+    }
+   },
+   "plainHitRate": {
+    "walks": 20000,
+    "hits": 0
+   }
+  },
+  "rumah-sakit": {
+   "title": "Robot pengantar obat di denah rumah sakit",
+   "guideMs": 12.161410500004422,
+   "methods": {
+    "wos": {
+     "label": "WoS + guide (ours)",
+     "runs": 5,
+     "success": 5,
+     "length": 36.95449622793653,
+     "turnTotal": 33.2315514298225,
+     "turnMax": 0.6478888178204876,
+     "clearance": 0.11350481535217219,
+     "ms": 663.4432442000019,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 666.9758889999939,
+       "length": 36.50003783638943,
+       "turnTotal": 33.50658998555607,
+       "turnMax": 0.6032520732885943,
+       "clearance": 0.09176267297039686,
+       "free": true,
+       "walks": 60600,
+       "iters": 165
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 749.7857650000078,
+       "length": 37.64757118135994,
+       "turnTotal": 31.13157695177767,
+       "turnMax": 0.7221481297602014,
+       "clearance": 0.120107373590214,
+       "free": true,
+       "walks": 65400,
+       "iters": 159
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 650.9023530000122,
+       "length": 37.00758496769588,
+       "turnTotal": 32.896738663896286,
+       "turnMax": 0.7086122022203902,
+       "clearance": 0.12864076193073032,
+       "free": true,
+       "walks": 63000,
+       "iters": 161
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 553.2980680000037,
+       "length": 35.6295355865713,
+       "turnTotal": 31.345167720639623,
+       "turnMax": 0.5467537624487542,
+       "clearance": 0.10810361397768137,
+       "free": true,
+       "walks": 54600,
+       "iters": 157
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 696.254145999992,
+       "length": 37.98775156766609,
+       "turnTotal": 37.27768382724288,
+       "turnMax": 0.6586779213844974,
+       "clearance": 0.11890965429183836,
+       "free": true,
+       "walks": 64800,
+       "iters": 166
+      }
+     ]
+    },
+    "wos-raw": {
+     "label": "WoS + guide, no stratified dirs / smoothing",
+     "runs": 5,
+     "success": 5,
+     "length": 39.50853483786258,
+     "turnTotal": 96.77952466571489,
+     "turnMax": 2.8226431508070853,
+     "clearance": 0.08307088862136267,
+     "ms": 722.6420587999979,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 682.3941810000106,
+       "length": 38.85938254589413,
+       "turnTotal": 91.79136870116044,
+       "turnMax": 2.9835020165894655,
+       "clearance": 0.09556158046586843,
+       "free": true,
+       "walks": 66600,
+       "iters": 163
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 782.1507039999997,
+       "length": 39.13645306899105,
+       "turnTotal": 98.46538847003814,
+       "turnMax": 2.6970268922599328,
+       "clearance": 0.05580404859066024,
+       "free": true,
+       "walks": 71400,
+       "iters": 174
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 727.9190149999922,
+       "length": 39.65192595919519,
+       "turnTotal": 91.85455930174871,
+       "turnMax": 2.609587349756495,
+       "clearance": 0.09726355172598783,
+       "free": true,
+       "walks": 66000,
+       "iters": 169
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 673.5807259999856,
+       "length": 40.27744930362942,
+       "turnTotal": 92.59854164957841,
+       "turnMax": 2.843574077812857,
+       "clearance": 0.09343040273379322,
+       "free": true,
+       "walks": 66600,
+       "iters": 166
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 747.1656680000015,
+       "length": 39.61746331160309,
+       "turnTotal": 109.1877652060488,
+       "turnMax": 2.9795254176166766,
+       "clearance": 0.07329485959050364,
+       "free": true,
+       "walks": 72300,
+       "iters": 172
+      }
+     ]
+    },
+    "wos-global": {
+     "label": "WoS + guide, global Lipschitz bound (paper)",
+     "runs": 5,
+     "success": 5,
+     "length": 36.95449622793653,
+     "turnTotal": 33.2315514298225,
+     "turnMax": 0.6478888178204876,
+     "clearance": 0.11350481535217219,
+     "ms": 649.9737102000042,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 619.7257969999919,
+       "length": 36.50003783638943,
+       "turnTotal": 33.50658998555607,
+       "turnMax": 0.6032520732885943,
+       "clearance": 0.09176267297039686,
+       "free": true,
+       "walks": 60600,
+       "iters": 165
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 702.8690829999978,
+       "length": 37.64757118135994,
+       "turnTotal": 31.13157695177767,
+       "turnMax": 0.7221481297602014,
+       "clearance": 0.120107373590214,
+       "free": true,
+       "walks": 65400,
+       "iters": 159
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 681.8585260000254,
+       "length": 37.00758496769588,
+       "turnTotal": 32.896738663896286,
+       "turnMax": 0.7086122022203902,
+       "clearance": 0.12864076193073032,
+       "free": true,
+       "walks": 63000,
+       "iters": 161
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 556.9942710000032,
+       "length": 35.6295355865713,
+       "turnTotal": 31.345167720639623,
+       "turnMax": 0.5467537624487542,
+       "clearance": 0.10810361397768137,
+       "free": true,
+       "walks": 54600,
+       "iters": 157
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 688.4208740000031,
+       "length": 37.98775156766609,
+       "turnTotal": 37.27768382724288,
+       "turnMax": 0.6586779213844974,
+       "clearance": 0.11890965429183836,
+       "free": true,
+       "walks": 64800,
+       "iters": 166
+      }
+     ]
+    },
+    "wos-plain": {
+     "label": "WoS, no guide (paper method)",
+     "runs": 5,
+     "success": 0,
+     "length": null,
+     "turnTotal": null,
+     "turnMax": null,
+     "clearance": null,
+     "ms": 23.351910599996337,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 24.343943999992916,
+       "walks": 2100,
+       "iters": 0
+      },
+      {
+       "seed": 2,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 23.079035000002477,
+       "walks": 2100,
+       "iters": 0
+      },
+      {
+       "seed": 3,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 24.090532000001986,
+       "walks": 2100,
+       "iters": 0
+      },
+      {
+       "seed": 4,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 22.809739999996964,
+       "walks": 2100,
+       "iters": 0
+      },
+      {
+       "seed": 5,
+       "ok": false,
+       "reason": "tidak ada walk yang sampai",
+       "ms": 22.436301999987336,
+       "walks": 2100,
+       "iters": 0
+      }
+     ]
+    },
+    "astar": {
+     "label": "Grid A*",
+     "runs": 1,
+     "success": 1,
+     "length": 32.2173996783082,
+     "turnTotal": 22.90525228753007,
+     "turnMax": 0.9651068615259254,
+     "clearance": 0.010937500000001432,
+     "ms": 61.63939399999799,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 61.63939399999799,
+       "length": 32.2173996783082,
+       "turnTotal": 22.90525228753007,
+       "turnMax": 0.9651068615259254,
+       "clearance": 0.010937500000001432,
+       "free": true
+      }
+     ]
+    },
+    "rrt": {
+     "label": "RRT-Connect",
+     "runs": 5,
+     "success": 5,
+     "length": 40.0470415501623,
+     "turnTotal": 98.03214454057232,
+     "turnMax": 1.5139262970519503,
+     "clearance": 0.0014231530257294844,
+     "ms": 49.673516199999725,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 89.26992099999916,
+       "length": 40.835655416381215,
+       "turnTotal": 90.73976343958462,
+       "turnMax": 1.5324371424590275,
+       "clearance": 0.0012995408786659057,
+       "free": true
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 45.117998000001535,
+       "length": 39.87850367226968,
+       "turnTotal": 106.33532687561322,
+       "turnMax": 1.2248934643643485,
+       "clearance": 0.003152145011570129,
+       "free": true
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 48.233322999993106,
+       "length": 41.1556158688139,
+       "turnTotal": 101.17608855057047,
+       "turnMax": 1.571095078971559,
+       "clearance": 0.0018191100776889235,
+       "free": true
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 26.759833999996772,
+       "length": 38.564293164981486,
+       "turnTotal": 92.18170717257809,
+       "turnMax": 1.6976021215903576,
+       "clearance": 0.0002032335433704846,
+       "free": true
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 38.98650500000804,
+       "length": 39.80113962836523,
+       "turnTotal": 99.72783666451521,
+       "turnMax": 1.5436036778744597,
+       "clearance": 0.0006417356173519795,
+       "free": true
+      }
+     ]
+    },
+    "rrt-sc": {
+     "label": "RRT-Connect + shortcut",
+     "runs": 5,
+     "success": 5,
+     "length": 34.39986893667929,
+     "turnTotal": 14.257179876474542,
+     "turnMax": 2.0420280292509596,
+     "clearance": 0.004508548599342599,
+     "ms": 68.72754860000569,
+     "raw": [
+      {
+       "seed": 1,
+       "ok": true,
+       "ms": 103.09554700000444,
+       "length": 33.798518011600926,
+       "turnTotal": 10.179935024776508,
+       "turnMax": 2.100721832442824,
+       "clearance": 0.0005468391888792667,
+       "free": true
+      },
+      {
+       "seed": 2,
+       "ok": true,
+       "ms": 70.29485800000839,
+       "length": 34.023997525279135,
+       "turnTotal": 8.466714864445155,
+       "turnMax": 2.1213049606115897,
+       "clearance": 0.004504737436595574,
+       "free": true
+      },
+      {
+       "seed": 3,
+       "ok": true,
+       "ms": 60.50705499999458,
+       "length": 34.085774688482445,
+       "turnTotal": 8.2871997374728,
+       "turnMax": 1.8227153809750334,
+       "clearance": 0.007352325086793787,
+       "free": true
+      },
+      {
+       "seed": 4,
+       "ok": true,
+       "ms": 44.90309700000216,
+       "length": 34.55889213102678,
+       "turnTotal": 19.358523937443568,
+       "turnMax": 2.701489589307845,
+       "clearance": 0.0065261571044493705,
+       "free": true
+      },
+      {
+       "seed": 5,
+       "ok": true,
+       "ms": 64.83718600001885,
+       "length": 35.53216232700718,
+       "turnTotal": 24.993525818234676,
+       "turnMax": 1.4639083829175055,
+       "clearance": 0.003612684179994996,
+       "free": true
+      }
+     ]
+    }
+   },
+   "plainHitRate": {
+    "walks": 20000,
+    "hits": 0
+   }
+  }
+ }
+}

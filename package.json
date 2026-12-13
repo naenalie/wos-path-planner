@@ -1,0 +1,15 @@
+{
+  "name": "wos-path-planner",
+  "version": "1.0.0",
+  "description": "Open browser implementation of Walk on Spheres path planning for robot arms and a hospital delivery robot, compared with A* and RRT-Connect.",
+  "type": "module",
+  "license": "MIT",
+  "author": "naenalie",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node scripts/bench.mjs",
+    "bench:quick": "node scripts/bench.mjs --quick",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": { "node": ">=20" }
+}
